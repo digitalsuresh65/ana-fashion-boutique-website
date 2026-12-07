@@ -5,3 +5,5 @@ Allow: /
 # Keep conventional administrative and internal areas out of crawler requests.
 Disallow: /admin/
 Disallow: /internal/
+
+Sitemap: https://www.anafashionboutique.com/sitemap.xml
