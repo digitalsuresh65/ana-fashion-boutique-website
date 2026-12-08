@@ -79,7 +79,7 @@ function markdownToHtml(markdown) {
 }
 
 function requireFields(metadata, filename) {
-  for (const field of ['title', 'description', 'published', 'author', 'featuredImage', 'imageAlt']) {
+  for (const field of ['title', 'description', 'published', 'author']) {
     if (!metadata[field]) throw new Error(`${filename}: missing required field "${field}".`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(metadata.published) || Number.isNaN(Date.parse(`${metadata.published}T00:00:00Z`))) {
@@ -116,8 +116,8 @@ for (const filename of files) {
 }
 articles.sort((a, b) => b.published.localeCompare(a.published));
 
-const cards = articles.map((article) => `<a class="blog-card" href="/blog/${escapeHtml(article.slug)}">
-  <span class="blog-card-image"><img src="${escapeHtml(article.featuredImage)}" alt="${escapeHtml(article.imageAlt)}" loading="lazy" width="1200" height="900"></span>
+const cards = articles.map((article) => `<a class="blog-card${article.featuredImage ? '' : ' blog-card-no-image'}" href="/blog/${escapeHtml(article.slug)}">
+  ${article.featuredImage ? `<span class="blog-card-image"><img src="${escapeHtml(article.featuredImage)}" alt="${escapeHtml(article.imageAlt || article.title)}" loading="lazy" width="1200" height="900"></span>` : ''}
   <div class="blog-card-copy"><time datetime="${escapeHtml(article.published)}">${new Date(`${article.published}T00:00:00Z`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.description)}</p></div>
 </a>`).join('\n');
 const listing = articles.length
@@ -131,14 +131,14 @@ await rm(articleOutputDir, { recursive: true, force: true });
 await mkdir(articleOutputDir, { recursive: true });
 for (const article of articles) {
   const dateLabel = new Date(`${article.published}T00:00:00Z`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-  const image = article.featuredImage.startsWith('/') ? article.featuredImage : `/${article.featuredImage}`;
+  const image = article.featuredImage ? (article.featuredImage.startsWith('/') ? article.featuredImage : `/${article.featuredImage}`) : '';
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title,
     description: article.metaDescription, datePublished: article.published,
-    author: { '@type': 'Person', name: article.author }, image: `${origin}${image}`,
+    author: { '@type': 'Person', name: article.author }, ...(image ? { image: `${origin}${image}` } : {}),
     mainEntityOfPage: article.canonical, publisher: { '@type': 'Organization', name: 'A&A Fashion Boutique' }
   };
-  const articleHtml = `<article class="article-wrap"><p class="eyebrow">THE A&amp;A JOURNAL</p><h1>${escapeHtml(article.title)}</h1><div class="article-meta"><span>By ${escapeHtml(article.author)}</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(article.published)}">${dateLabel}</time></div><img class="article-featured" src="${escapeHtml(article.featuredImage)}" alt="${escapeHtml(article.imageAlt)}" width="1400" height="900"><div class="article-body">${article.bodyHtml}</div><a class="text-link article-back" href="/blog">← Back to all articles</a></article>`;
+  const articleHtml = `<article class="article-wrap"><p class="eyebrow">THE A&amp;A JOURNAL</p><h1>${escapeHtml(article.title)}</h1><div class="article-meta"><span>By ${escapeHtml(article.author)}</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(article.published)}">${dateLabel}</time></div>${image ? `<img class="article-featured" src="${escapeHtml(article.featuredImage)}" alt="${escapeHtml(article.imageAlt || article.title)}" width="1400" height="900">` : ''}<div class="article-body">${article.bodyHtml}</div><a class="text-link article-back" href="/blog">← Back to all articles</a></article>`;
   const articleHead = shellHead(article.seoTitle, article.metaDescription, article.canonical, image);
   const html = `${articleHead}<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script><body data-page="article">${header}<main id="main"><div id="content">${articleHtml}</div></main>${footer}</body></html>\n`;
   await writeFile(path.join(articleOutputDir, `${article.slug}.html`), html);
