@@ -118,7 +118,7 @@ articles.sort((a, b) => b.published.localeCompare(a.published));
 
 const cards = articles.map((article) => `<a class="blog-card${article.featuredImage ? '' : ' blog-card-no-image'}" href="/blog/${escapeHtml(article.slug)}">
   ${article.featuredImage ? `<span class="blog-card-image"><img src="${escapeHtml(article.featuredImage)}" alt="${escapeHtml(article.imageAlt || article.title)}" loading="lazy" width="1200" height="900"></span>` : ''}
-  <div class="blog-card-copy"><time datetime="${escapeHtml(article.published)}">${new Date(`${article.published}T00:00:00Z`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.description)}</p></div>
+<div class="blog-card-copy"><time datetime="${escapeHtml(article.published)}">${new Date(`${article.published}T00:00:00Z`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.description)}</p></div>
 </a>`).join('\n');
 const listing = articles.length
   ? `<section class="page-hero"><p class="eyebrow">THE A&amp;A JOURNAL</p><h1>Notes on style,<br><em>craft and occasion.</em></h1><p>Ideas, inspiration and thoughtful details from A&amp;A Fashion Boutique.</p></section><section class="section blog-listing"><div class="blog-grid">${cards}</div></section>`
