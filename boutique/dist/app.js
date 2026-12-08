@@ -5,7 +5,7 @@ const headerBrand = document.querySelector('header .brand');
 
 headerBrand.classList.add('brand-logo-link');
 headerBrand.setAttribute('aria-label', 'A&A Fashion Boutique home');
-headerBrand.innerHTML = '<img class="brand-logo" src="assets/boutique-logo.png?v=20261122-1" alt="A&amp;A Fashion Boutique logo">';
+headerBrand.innerHTML = '<img class="brand-logo" src="assets/boutique-logo.png?v=20261208-2" alt="A&amp;A Fashion Boutique logo" width="346" height="84">';
 
 const serviceMessage = (service) =>
   `https://wa.me/${BOUTIQUE.whatsapp}?text=${encodeURIComponent(`Hello A&A Fashion Boutique, I'd like to enquire about ${service}.`)}`;
@@ -82,7 +82,7 @@ if (!content.innerHTML.trim()) content.innerHTML = pages[page] || pages.home;
 document.querySelector('#footer').innerHTML = `<div class="brand"><span class="monogram">A&amp;A</span><span>FASHION BOUTIQUE<small>KUMARIPATI · LALITPUR</small></span></div><div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="process.html">Process</a><a href="/blog">Blog</a><a href="contact.html">Contact</a></div><p>Custom-designed women’s fashion and tailoring in Lalitpur, Nepal.<br>© ${new Date().getFullYear()} A&A Fashion Boutique</p>`;
 
 const footerBrand = document.querySelector('#footer .brand');
-footerBrand.outerHTML = '<a class="footer-logo-link" href="index.html" aria-label="A&amp;A Fashion Boutique home"><img class="footer-logo" src="assets/boutique-logo.png?v=20261122-1" alt="A&amp;A Fashion Boutique logo"></a>';
+footerBrand.outerHTML = '<a class="footer-logo-link" href="index.html" aria-label="A&amp;A Fashion Boutique home"><img class="footer-logo" src="assets/boutique-logo.png?v=20261208-2" alt="A&amp;A Fashion Boutique logo" width="346" height="84" loading="lazy"></a>';
 
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav');
@@ -125,32 +125,6 @@ lightbox.querySelector('.close').addEventListener('click', () => lightbox.close(
 lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const progressBar = document.createElement('div');
-progressBar.className = 'scroll-progress';
-progressBar.setAttribute('aria-hidden', 'true');
-progressBar.innerHTML = '<span></span>';
-document.body.prepend(progressBar);
-
-const progressFill = progressBar.querySelector('span');
-const heroPhoto = document.querySelector('.hero-image > img');
-let scrollTicking = false;
-const updateScrollEffects = () => {
-  const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = scrollRange > 0 ? Math.min(1, window.scrollY / scrollRange) : 0;
-  progressFill.style.transform = `scaleX(${progress})`;
-  if (heroPhoto && !reducedMotion) {
-    heroPhoto.style.setProperty('--hero-shift', `${-Math.min(18, window.scrollY * 0.025)}px`);
-  }
-  scrollTicking = false;
-};
-window.addEventListener('scroll', () => {
-  if (!scrollTicking) {
-    window.requestAnimationFrame(updateScrollEffects);
-    scrollTicking = true;
-  }
-}, { passive: true });
-updateScrollEffects();
-
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revealTargets = [...document.querySelectorAll([
     '.hero-copy > *', '.hero-image', '.page-hero > *', '.section-head > *',

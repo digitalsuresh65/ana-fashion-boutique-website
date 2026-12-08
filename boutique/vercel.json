@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/build-blog.mjs",
+  "buildCommand": "node scripts/prerender-site.mjs && node scripts/build-blog.mjs",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false

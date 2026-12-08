@@ -57,8 +57,9 @@ Write the article in Markdown. Use `##` for section headings, `-` for lists,
 ```
 
 The SEO title, meta description and canonical URL are optional; sensible values
-are generated when omitted. The Vercel build command regenerates the static
-pages and `dist/sitemap.xml` on every deployment.
+are generated when omitted. The Vercel build command pre-renders the existing
+site pages, generates article pages and updates `dist/sitemap.xml` on every
+deployment.
 
 The current fashion photographs are licensed sample images and are labelled as
 inspiration throughout the site. Replace them with ANA Fashion Boutique's own

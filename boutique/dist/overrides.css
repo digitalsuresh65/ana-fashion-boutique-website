@@ -28,13 +28,9 @@
 .form-thanks .thanks-note{font-size:.82rem;margin:.4rem 0 1.5rem}
 
 /* Lightweight motion and playful scroll details */
-.scroll-progress{background:rgba(182,255,0,.14);height:3px;inset:0 0 auto;pointer-events:none;position:fixed;z-index:50}
-.scroll-progress span{background:linear-gradient(90deg,#b6ff00,#d7bb96,#8b2342);display:block;height:100%;transform:scaleX(0);transform-origin:left center;will-change:transform}
-
 .motion-ready .reveal{opacity:0;transform:translate3d(0,28px,0) scale(.985);transition:opacity .72s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
 .motion-ready .reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
 
-.hero-image>img{transform:scale(1.035) translate3d(0,var(--hero-shift,0),0);will-change:transform}
 .button,.filter,.text-link,.service-card,.gallery-card,.process-step,.about-mark{transition:transform .28s ease,box-shadow .28s ease,background-color .28s ease,border-color .28s ease}
 .button:hover{box-shadow:0 12px 26px rgba(100,29,50,.2);transform:translateY(-3px)}
 .button:active,.filter:active{transform:translateY(0) scale(.98)}
@@ -71,8 +67,6 @@
 
 @media(prefers-reduced-motion:reduce){
   .motion-ready .reveal{opacity:1!important;transform:none!important}
-  .hero-image>img{transform:none!important}
-  .scroll-progress span{transition:none!important}
 }
 
 /* Keep the supplied transparent logo on a clean white tile. */
