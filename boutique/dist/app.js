@@ -33,15 +33,15 @@ const processSteps = `<div class="process-grid">
 </div>`;
 
 const pageHero = (eyebrow, title, text) => `<section class="page-hero"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${text}</p></section>`;
-const cta = (title, text, label = 'Book a Consultation') => `<section class="page-cta"><div><p class="eyebrow">BEGIN YOUR A&A DESIGN</p><h2>${title}</h2><p>${text}</p></div><a class="button" href="contact.html">${label}</a></section>`;
+const cta = (title, text, label = 'Book a Consultation') => `<section class="page-cta"><div><p class="eyebrow">BEGIN YOUR A&A DESIGN</p><h2>${title}</h2><p>${text}</p></div><a class="button" href="/contact">${label}</a></section>`;
 
 const pages = {
   home: `
-    <section class="hero"><div class="hero-copy"><p class="eyebrow">MADE FOR YOUR MOMENTS</p><h1>Custom-designed fashion,<br><em>beautifully tailored</em><br>for you.</h1><p>From an everyday favourite to your most special occasion. Thoughtfully designed women’s wear, made around your style and fit in Kumaripati, Lalitpur.</p><div class="actions"><a class="button" href="contact.html">Book a Consultation</a><a class="text-link" href="gallery.html">Explore Our Designs</a></div><span class="hero-note">YOUR STYLE. YOUR FIT. YOUR A&A.</span></div><div class="hero-image"><img src="assets/hero-home.jpg?v=20261006-1" alt="Woman wearing an intricately embroidered red bridal lehenga with a green-trimmed dupatta" fetchpriority="high" width="1800" height="1200"><div class="image-caption">A little detail.<br><em>A lasting impression.</em></div></div></section>
+    <section class="hero"><div class="hero-copy"><p class="eyebrow">MADE FOR YOUR MOMENTS</p><h1>Custom-designed fashion,<br><em>beautifully tailored</em><br>for you.</h1><p>From an everyday favourite to your most special occasion. Thoughtfully designed women’s wear, made around your style and fit in Kumaripati, Lalitpur.</p><div class="actions"><a class="button" href="/contact">Book a Consultation</a><a class="text-link" href="/gallery">Explore Our Designs</a></div><span class="hero-note">YOUR STYLE. YOUR FIT. YOUR A&A.</span></div><div class="hero-image"><img src="assets/hero-home.jpg?v=20261006-1" alt="Woman wearing an intricately embroidered red bridal lehenga with a green-trimmed dupatta" fetchpriority="high" width="1800" height="1200"><div class="image-caption">A little detail.<br><em>A lasting impression.</em></div></div></section>
     <div class="ribbon"><span>PERSONAL DESIGN CONSULTATIONS</span><i>✧</i><span>TAILORED TO YOU</span><i>✧</i><span>CRAFTED WITH CARE</span></div>
-    <section class="section"><div class="section-head"><div><p class="eyebrow">WHAT WE CREATE</p><h2>Tailoring for every <em>occasion.</em></h2><p class="section-intro">Personal design and careful tailoring for the pieces you want to live in and celebrate in.</p></div><a class="text-link" href="services.html">View all services</a></div><div class="service-grid home-services">${serviceCards(services.slice(0, 3))}</div></section>
-    <section class="section home-gallery"><div class="section-head"><div><p class="eyebrow">DESIGN GALLERY</p><h2>A glimpse of the <em>possibilities.</em></h2></div><a class="text-link" href="gallery.html">Explore the gallery</a></div><div class="gallery-grid">${galleryCards(gallery.slice(0, 3))}</div></section>
-    <section class="section"><div class="section-head"><div><p class="eyebrow">OUR PROCESS</p><h2>From first idea to <em>final fit.</em></h2></div><a class="text-link" href="process.html">See how it works</a></div>${processSteps}</section>
+    <section class="section"><div class="section-head"><div><p class="eyebrow">WHAT WE CREATE</p><h2>Tailoring for every <em>occasion.</em></h2><p class="section-intro">Personal design and careful tailoring for the pieces you want to live in and celebrate in.</p></div><a class="text-link" href="/services">View all services</a></div><div class="service-grid home-services">${serviceCards(services.slice(0, 3))}</div></section>
+    <section class="section home-gallery"><div class="section-head"><div><p class="eyebrow">DESIGN GALLERY</p><h2>A glimpse of the <em>possibilities.</em></h2></div><a class="text-link" href="/gallery">Explore the gallery</a></div><div class="gallery-grid">${galleryCards(gallery.slice(0, 3))}</div></section>
+    <section class="section"><div class="section-head"><div><p class="eyebrow">OUR PROCESS</p><h2>From first idea to <em>final fit.</em></h2></div><a class="text-link" href="/process">See how it works</a></div>${processSteps}</section>
     ${cta('Have a design in mind?', 'Tell us about your occasion, your fabric or simply the feeling you want your outfit to have.')}`,
 
   about: `
@@ -79,10 +79,10 @@ const pages = {
 };
 
 if (!content.innerHTML.trim()) content.innerHTML = pages[page] || pages.home;
-document.querySelector('#footer').innerHTML = `<div class="brand"><span class="monogram">A&amp;A</span><span>FASHION BOUTIQUE<small>KUMARIPATI · LALITPUR</small></span></div><div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="process.html">Process</a><a href="/blog">Blog</a><a href="contact.html">Contact</a></div><p>Custom-designed women’s fashion and tailoring in Lalitpur, Nepal.<br>© ${new Date().getFullYear()} A&A Fashion Boutique</p>`;
+document.querySelector('#footer').innerHTML = `<div class="brand"><span class="monogram">A&amp;A</span><span>FASHION BOUTIQUE<small>KUMARIPATI · LALITPUR</small></span></div><div class="footer-links"><a href="/about">About</a><a href="/services">Services</a><a href="/gallery">Gallery</a><a href="/process">Process</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div><p>Custom-designed women’s fashion and tailoring in Lalitpur, Nepal.<br>© ${new Date().getFullYear()} A&A Fashion Boutique</p>`;
 
 const footerBrand = document.querySelector('#footer .brand');
-footerBrand.outerHTML = '<a class="footer-logo-link" href="index.html" aria-label="A&amp;A Fashion Boutique home"><img class="footer-logo" src="assets/boutique-logo.png?v=20261208-2" alt="A&amp;A Fashion Boutique logo" width="346" height="84" loading="lazy"></a>';
+footerBrand.outerHTML = '<a class="footer-logo-link" href="/" aria-label="A&amp;A Fashion Boutique home"><img class="footer-logo" src="assets/boutique-logo.png?v=20261208-2" alt="A&amp;A Fashion Boutique logo" width="346" height="84" loading="lazy"></a>';
 
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav');
@@ -183,7 +183,7 @@ if (form) {
       thankYou.className = 'form-thanks';
       thankYou.setAttribute('role', 'status');
       thankYou.setAttribute('tabindex', '-1');
-      thankYou.innerHTML = '<span class="thanks-mark" aria-hidden="true">✓</span><p class="eyebrow">ENQUIRY RECEIVED</p><h3>Thank you<span class="thanks-name"></span>.</h3><p>Your enquiry has been accepted for email delivery to our boutique. We’ll review your details and reply by email.</p><p class="thanks-note">Your appointment is confirmed only after the boutique replies.</p><a class="text-link" href="index.html">Return to Home</a>';
+      thankYou.innerHTML = '<span class="thanks-mark" aria-hidden="true">✓</span><p class="eyebrow">ENQUIRY RECEIVED</p><h3>Thank you<span class="thanks-name"></span>.</h3><p>Your enquiry has been accepted for email delivery to our boutique. We’ll review your details and reply by email.</p><p class="thanks-note">Your appointment is confirmed only after the boutique replies.</p><a class="text-link" href="/">Return to Home</a>';
       if (customerName) thankYou.querySelector('.thanks-name').textContent = `, ${customerName}`;
       form.reset();
       form.insertAdjacentElement('afterend', thankYou);

@@ -28,7 +28,7 @@ function renderPage(page) {
   return context.__staticContent;
 }
 
-const footer = `<div class="brand"><span class="monogram">A&amp;A</span><span>FASHION BOUTIQUE<small>KUMARIPATI · LALITPUR</small></span></div><div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="process.html">Process</a><a href="/blog">Blog</a><a href="contact.html">Contact</a></div><p>Custom-designed women’s fashion and tailoring in Lalitpur, Nepal.<br>© ${new Date().getFullYear()} A&amp;A Fashion Boutique</p>`;
+const footer = `<div class="brand"><span class="monogram">A&amp;A</span><span>FASHION BOUTIQUE<small>KUMARIPATI · LALITPUR</small></span></div><div class="footer-links"><a href="/about">About</a><a href="/services">Services</a><a href="/gallery">Gallery</a><a href="/process">Process</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div><p>Custom-designed women’s fashion and tailoring in Lalitpur, Nepal.<br>© ${new Date().getFullYear()} A&amp;A Fashion Boutique</p>`;
 
 for (const page of pages) {
   const filename = page === 'home' ? 'index.html' : `${page}.html`;
