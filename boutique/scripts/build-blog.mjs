@@ -140,7 +140,8 @@ for (const article of articles) {
   };
   const articleHtml = `<article class="article-wrap"><p class="eyebrow">THE A&amp;A JOURNAL</p><h1>${escapeHtml(article.title)}</h1><div class="article-meta"><span>By ${escapeHtml(article.author)}</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(article.published)}">${dateLabel}</time></div>${image ? `<img class="article-featured" src="${escapeHtml(article.featuredImage)}" alt="${escapeHtml(article.imageAlt || article.title)}" width="1400" height="900">` : ''}<div class="article-body">${article.bodyHtml}</div><a class="text-link article-back" href="/blog">← Back to all articles</a></article>`;
   const articleHead = shellHead(article.seoTitle, article.metaDescription, article.canonical, image);
-  const html = `${articleHead}<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script><body data-page="article">${header}<main id="main"><div id="content">${articleHtml}</div></main>${footer}</body></html>\n`;
+  const headWithJsonLd = articleHead.replace('</head>', `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script></head>`);
+  const html = `${headWithJsonLd}<body data-page="article">${header}<main id="main"><div id="content">${articleHtml}</div></main>${footer}</body></html>\n`;
   await writeFile(path.join(articleOutputDir, `${article.slug}.html`), html);
 }
 

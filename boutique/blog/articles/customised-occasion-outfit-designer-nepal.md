@@ -45,6 +45,7 @@ Before the work begins, ask about:
 - What changes can be discussed during fittings
 
 The timeline can depend on the design, fittings and the boutique’s schedule, so it’s useful to start the conversation early.
+You can also read about [the boutique’s tailoring process](/process.html) before your consultation.
 
 ## Choosing a customised occasion outfit designer in Nepal
 
