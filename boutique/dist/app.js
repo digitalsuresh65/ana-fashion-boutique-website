@@ -78,8 +78,8 @@ const pages = {
     <section class="faq"><div class="section faq-wrap"><div><p class="eyebrow">GOOD TO KNOW</p><h2>Frequently asked <em>questions.</em></h2><p class="section-intro">Helpful details before you enquire. Policy-specific answers remain marked for review.</p></div><div>${faq.map(item => `<details><summary>${item.q}</summary><p>${item.a}</p></details>`).join('')}</div></div></section>`
 };
 
-content.innerHTML = pages[page] || pages.home;
-document.querySelector('#footer').innerHTML = `<div class="brand"><span class="monogram">A&amp;A</span><span>FASHION BOUTIQUE<small>KUMARIPATI · LALITPUR</small></span></div><div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="process.html">Process</a><a href="contact.html">Contact</a></div><p>Custom-designed women’s fashion and tailoring in Lalitpur, Nepal.<br>© ${new Date().getFullYear()} A&A Fashion Boutique</p>`;
+if (!content.innerHTML.trim()) content.innerHTML = pages[page] || pages.home;
+document.querySelector('#footer').innerHTML = `<div class="brand"><span class="monogram">A&amp;A</span><span>FASHION BOUTIQUE<small>KUMARIPATI · LALITPUR</small></span></div><div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="process.html">Process</a><a href="/blog">Blog</a><a href="contact.html">Contact</a></div><p>Custom-designed women’s fashion and tailoring in Lalitpur, Nepal.<br>© ${new Date().getFullYear()} A&A Fashion Boutique</p>`;
 
 const footerBrand = document.querySelector('#footer .brand');
 footerBrand.outerHTML = '<a class="footer-logo-link" href="index.html" aria-label="A&amp;A Fashion Boutique home"><img class="footer-logo" src="assets/boutique-logo.png?v=20261122-1" alt="A&amp;A Fashion Boutique logo"></a>';
@@ -100,7 +100,7 @@ nav.addEventListener('click', (event) => {
     menuButton.textContent = 'Menu';
   }
 });
-const currentLink = nav.querySelector(`[data-page="${page}"]`);
+const currentLink = nav.querySelector(`[data-page="${page === 'article' ? 'blog' : page}"]`);
 if (currentLink) currentLink.setAttribute('aria-current', 'page');
 
 const cards = [...document.querySelectorAll('.gallery-card')];

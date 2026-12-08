@@ -23,6 +23,43 @@ This is a fast, responsive multi-page static website. The finished files are in
 - Brand logo: `dist/assets/ana-boutique-logo.svg`
 - Gallery and hero images: `dist/assets/`
 
+## Publish a journal article
+
+The journal is generated from Markdown files in `blog/articles/`. No article is
+published until a real Markdown file is added there. To publish with Codex, ask
+it to create an article in that folder and provide the article text, author,
+publication date, featured image path and alt text, and any preferred SEO title,
+meta description or canonical URL. Codex can then run this command to regenerate
+the listing, article page and sitemap:
+
+```sh
+node scripts/build-blog.mjs
+```
+
+Use the filename as the URL slug, for example `custom-blouse-fit.md` becomes
+`/blog/custom-blouse-fit`. Each article begins with metadata like this:
+
+```markdown
+---
+title: "Article title"
+description: "Short description shown on the blog card."
+published: 2026-12-08
+author: "Author name"
+featuredImage: "/assets/your-featured-image.jpg"
+imageAlt: "A concise description of the photograph."
+seoTitle: "Optional search title"
+metaDescription: "Optional search description"
+canonical: "https://www.anafashionboutique.com/blog/custom-blouse-fit"
+---
+
+Write the article in Markdown. Use `##` for section headings, `-` for lists,
+`> ` for quotations, and standard Markdown links.
+```
+
+The SEO title, meta description and canonical URL are optional; sensible values
+are generated when omitted. The Vercel build command regenerates the static
+pages and `dist/sitemap.xml` on every deployment.
+
 The current fashion photographs are licensed sample images and are labelled as
 inspiration throughout the site. Replace them with ANA Fashion Boutique's own
 photographs before publishing.
